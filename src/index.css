@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    @apply overflow-x-hidden;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  
+  #root {
+    @apply min-h-full flex flex-col;
+  }
+}

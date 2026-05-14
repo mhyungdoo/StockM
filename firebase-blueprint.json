@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "StockScenario": {
+      "title": "Stock Scenario",
+      "description": "Target price scenario for a specific stock",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "ticker": { "type": "string" },
+        "targetBuy": { "type": "number" },
+        "targetSell": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "memo": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "triggered", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ticker", "status"]
+    },
+    "TradingReview": {
+      "title": "Trading Review",
+      "description": "Post-trade review and reflection",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "scenarioId": { "type": "string" },
+        "ticker": { "type": "string" },
+        "executed": { "type": "boolean" },
+        "reflection": { "type": "string" },
+        "rating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "scenarioId", "ticker", "executed"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/scenarios/{scenarioId}": {
+      "schema": "StockScenario",
+      "description": "Stock trading scenarios"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "TradingReview",
+      "description": "Post-trade reviews"
+    }
+  }
+}
